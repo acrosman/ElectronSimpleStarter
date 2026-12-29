@@ -1,11 +1,14 @@
-// When the content of the page is ready, fire off the sample IPC message.
-document.addEventListener("DOMContentLoaded", (event) => {
+const form = document.getElementById("message-form");
+const message = document.getElementById("message");
+const response = document.getElementById("response");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
   window.api.send("sample_message", {
-    message_content: "Stuff and Things",
+    message_content: message.value,
   });
 });
 
-// Sample Response Handler.
 window.api.receive("sample_response", (data) => {
-  alert(data.message);
+  response.textContent = data.message;
 });

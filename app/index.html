@@ -7,6 +7,12 @@
     <body>
         <h1>Electron Project Template</h1>
         <p>We got you this far.  You're on your own from here.</p>
+        <form id="message-form">
+            <label for="message">Message to the main process</label>
+            <input id="message" type="text" required>
+            <button type="submit">Send</button>
+        </form>
+        <p id="response" role="status"></p>
         <script src='./interface.js'></script>
     </body>
 </html>
